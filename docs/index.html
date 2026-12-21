@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050f17" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" type="image/png" href="icon.png" />
+    <meta
+      name="description"
+      content="PISANTECH Workstation: el workspace de escritorio que conecta Microsoft 365, presencia, Planner, bóveda de credenciales y sesiones seguras."
+    />
+    <title>PISANTECH Workstation</title>
+  </head>
+  <body id="top">
+    <svg class="icon-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M5 21h14" />
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4.5 21c0-4.2 3.4-6.5 7.5-6.5s7.5 2.3 7.5 6.5" />
+      </symbol>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <circle cx="9" cy="8" r="3.2" />
+        <path d="M3 20c0-3.7 2.7-6 6-6s6 2.3 6 6" />
+        <path d="M16 5.5a3.2 3.2 0 0 1 0 6.4M17.5 14.5c2.2.5 3.5 2.3 3.5 5" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M20 6 9 17l-5-5" />
+      </symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+        <rect x="14" y="14" width="7" height="7" rx="1.5" />
+      </symbol>
+      <symbol id="i-kanban" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="5" height="16" rx="1.5" />
+        <rect x="10" y="4" width="5" height="11" rx="1.5" />
+        <rect x="17" y="4" width="4" height="14" rx="1.5" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="4" y="10" width="16" height="11" rx="2.5" />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 3 20 6v6c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V6l8-3Z" />
+        <path d="m9 12 2 2 4-4" />
+      </symbol>
+      <symbol id="i-external" viewBox="0 0 24 24">
+        <path d="M14 4h6v6M20 4l-9 9" />
+        <path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" />
+      </symbol>
+      <symbol id="i-windows" viewBox="0 0 24 24">
+        <path d="M3 5.5 10.5 4v7H3V5.5Zm0 7.5h7.5v7L3 18.5V13Zm10.5-8L21 3v8h-7.5V4.5Zm0 9.5H21v8l-7.5-1.5V14Z" />
+      </symbol>
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.71.5.1.68-.22.68-.49v-1.72c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.34 1.12 2.91.86.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9v2.82c0 .27.18.59.69.49A10.24 10.24 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z" />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M12 7v5l3 2" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-4-4" />
+      </symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24">
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+        <path d="M10 21h4" />
+      </symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="PISANTECH Workstation, inicio">
+          <span class="brand-mark" aria-hidden="true"><image src="icon.png" alt=""/></span>
+          <span class="brand-word">PISANTECH</span>
+        </a>
+
+        <nav class="nav" aria-label="Navegación principal">
+          <a href="#descarga">Descarga</a>
+          <a href="#versiones">Versiones</a>
+          <a href="#modulos">Qué incluye</a>
+        </nav>
+
+        <a
+          class="header-cta"
+          href="https://github.com/Atdiel/pisan-workstation/releases/latest"
+        >
+          <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+          Descargar
+        </a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero container" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow" data-reveal>PISANTECH Workstation</p>
+
+          <h1 id="hero-title" data-reveal>
+            Tu identidad, tu equipo y tu trabajo
+            <span class="accent">en una sola ventana</span>
+          </h1>
+
+          <p class="lead" data-reveal>
+            El escritorio que conecta Microsoft 365 con tu jornada: acceso con
+            Entra ID, presencia y comida sincronizadas con Teams, tareas de
+            Planner y una bóveda de credenciales cifrada.
+          </p>
+
+          <div class="hero-actions" data-reveal>
+            <a
+              class="btn btn-primary"
+              href="https://github.com/Atdiel/pisan-workstation/releases/latest"
+            >
+              <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+              Descargar para Windows
+            </a>
+            <a class="btn btn-secondary" href="#versiones">Ver versiones</a>
+          </div>
+
+          <p class="hero-meta" data-reveal>
+            <span>
+              <svg class="icon" aria-hidden="true"><use href="#i-windows"></use></svg>
+              Windows 10/11 x64
+            </span>
+            <span class="num" data-release-version>v0.3.1</span>
+            <span data-release-date hidden></span>
+          </p>
+        </div>
+
+        <div class="hero-visual" data-reveal>
+          <figure class="shot">
+            <img
+              src="assets/maqueta-app.png"
+              width="1918"
+              height="1136"
+              alt="Dashboard de PISANTECH Workstation: barra lateral con Dashboard, Asistencia, Calendario, Credenciales, Planner, Avisos y Administracion; tarjetas de equipo disponible, jornada, Planner y boveda; el registro de entrada, pausa y salida del dia, y el calendario del mes con la agenda de la semana."
+              decoding="async"
+              fetchpriority="high"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <aside class="notice container" role="note" data-reveal>
+        <svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg>
+        <div>
+          <strong>Si usas la 0.2.x, tienes que actualizar</strong>
+          <p>
+            Esa versión ya no conecta con el servidor. Instala la última encima
+            de la que tienes; no hace falta desinstalar nada.
+          </p>
+        </div>
+      </aside>
+
+      <section class="trust-section" aria-label="Integraciones y plataforma">
+        <div class="container trust" data-reveal>
+          <div class="trust-copy">
+            <span>Nativo en tu escritorio</span>
+            <strong>Conectado a tu ecosistema</strong>
+          </div>
+
+          <div class="trust-logos">
+            <span class="trust-logo">
+              <svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>
+              Microsoft Entra ID
+            </span>
+            <span class="trust-logo">
+              <svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>
+              Microsoft Teams
+            </span>
+            <span class="trust-logo">
+              <svg class="icon" aria-hidden="true"><use href="#i-kanban"></use></svg>
+              Microsoft Planner
+            </span>
+          </div>
+
+          <span class="built-badge">Diseñado para Windows</span>
+        </div>
+      </section>
+
+      <section id="descarga" class="section container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-eyebrow">Instalación</p>
+            <h2>Descarga</h2>
+          </div>
+          <p class="section-copy">
+            Un instalador para Windows 10 y 11 de 64 bits. Se instala encima de
+            la versión que ya tengas.
+          </p>
+        </div>
+
+        <div class="download-grid" data-reveal>
+          <article class="download-card">
+            <div class="download-file">
+              <svg class="icon" aria-hidden="true"><use href="#i-windows"></use></svg>
+              <div>
+                <strong data-asset-name>
+                  PISANTECH-Workstation-Windows-0.3.1-Setup.exe
+                </strong>
+                <span>
+                  Windows 10/11 x64 · <span data-asset-size>82 MB</span>
+                </span>
+              </div>
+            </div>
+
+            <a
+              class="btn btn-primary"
+              data-asset-url
+              href="https://github.com/Atdiel/pisan-workstation/releases/latest"
+            >
+              <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+              Descargar instalador
+            </a>
+
+            <p class="download-note">
+              Ábrelo y sigue el asistente. Al entrar, inicia sesión con tu
+              cuenta de Microsoft 365 de PISANTECH.
+            </p>
+          </article>
+
+          <div class="download-help">
+            <div>
+              <h3>Si Windows dice «Windows protegió su PC»</h3>
+              <p>
+                El instalador todavía no está firmado digitalmente, así que
+                SmartScreen lo detiene la primera vez. No es un problema del
+                archivo.
+              </p>
+              <ol>
+                <li>Pulsa <strong>Más información</strong></li>
+                <li>Pulsa <strong>Ejecutar de todas formas</strong></li>
+              </ol>
+            </div>
+
+            <div>
+              <h3>Comprobar que el archivo es el correcto</h3>
+              <p>
+                Cada versión publica
+                <a
+                  href="https://github.com/Atdiel/pisan-workstation/releases/latest/download/checksums.txt"
+                  >checksums.txt</a
+                >
+                con el SHA-256 del instalador. Para sacar el del archivo que
+                acabas de bajar, en PowerShell:
+              </p>
+              <!-- Comodin en la version: el comando no envejece con cada release. -->
+              <pre class="download-code"><code>Get-FileHash .\PISANTECH-Workstation-Windows-*-Setup.exe -Algorithm SHA256</code></pre>
+            </div>
+
+            <div>
+              <h3>Actualizaciones</h3>
+              <p>
+                La aplicación revisa si hay versión nueva al abrirse y te avisa
+                dentro. No hace falta volver aquí.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="versiones"
+        class="section container release-section"
+        aria-labelledby="versiones-title"
+      >
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-eyebrow">Cada entrega</p>
+            <h2 id="versiones-title">Versiones</h2>
+          </div>
+          <p class="section-copy">
+            Cada versión se publica con su instalador y sus notas de cambios.
+            Esta lista se lee del repositorio.
+          </p>
+        </div>
+
+        <!--
+          Contenido de respaldo. El script de abajo lo reemplaza con los
+          releases reales de GitHub. Si la API no responde (sin red, o se
+          agotaron las 60 peticiones por hora que da GitHub sin autenticar),
+          se queda esto, así que conviene actualizarlo al publicar una versión.
+          El aviso de aquí abajo se revela en ese caso: lo que se lee es una
+          copia guardada y puede haberse quedado atrás.
+        -->
+        <p class="release-stale" data-release-stale hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg>
+          <span>
+            No se pudo consultar el repositorio, así que esto es lo último que
+            teníamos guardado y puede no ser la versión más reciente.
+            <a href="https://github.com/Atdiel/pisan-workstation/releases"
+              >Ver las versiones en GitHub</a
+            >.
+          </span>
+        </p>
+        <div class="release-items" data-release-items data-reveal>
+          <article class="release-card is-latest">
+            <div class="release-card-head">
+              <span class="release-version">v0.3.1</span>
+              <span class="release-flag">Última versión</span>
+              <time class="release-date" datetime="2026-12-21">21 dic 2026</time>
+            </div>
+            <p class="release-summary">
+              Llega el centro de administración completo, una búsqueda que
+              abarca toda la suite y un centro de notificaciones.
+            </p>
+            <div class="release-actions">
+              <a
+                class="btn btn-primary"
+                href="https://github.com/Atdiel/pisan-workstation/releases/latest"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+                Descargar instalador
+              </a>
+              <span class="release-size">Windows x64 · 82 MB</span>
+              <a
+                class="release-link"
+                href="https://github.com/Atdiel/pisan-workstation/releases/tag/v0.3.1"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Notas completas
+                <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <p class="release-note">
+          <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+          <a
+            class="release-link"
+            data-release-more
+            hidden
+            href="https://github.com/Atdiel/pisan-workstation/releases"
+            target="_blank"
+            rel="noreferrer"
+          ></a>
+          <span>
+            Historial completo en
+            <a
+              class="release-link"
+              href="https://github.com/Atdiel/pisan-workstation/releases"
+              target="_blank"
+              rel="noreferrer"
+              >GitHub Releases</a
+            >
+          </span>
+        </p>
+      </section>
+
+      <section id="modulos" class="section container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-eyebrow">Qué incluye</p>
+            <h2>Nueve secciones, una ventana</h2>
+          </div>
+          <p class="section-copy">
+            Cada una muestra solo aquello a lo que tu cuenta tiene acceso.
+          </p>
+        </div>
+
+        <div class="module-grid" data-reveal>
+          <article class="module">
+            <span class="module-icon" aria-hidden="true">
+              <svg class="icon"><use href="#i-user"></use></svg>
+            </span>
+            <h3>Entra ID</h3>
+            <p>
+              Acceso con tu identidad corporativa de Microsoft 365, sin una
+              contraseña más que recordar.
+            </p>
+          </article>
+
+          <article class="module">
+            <span class="module-icon" aria-hidden="true">
+              <svg class="icon"><use href="#i-users"></use></svg>
+            </span>
+            <h3>Estado y comida</h3>
+            <p>
+              Tu disponibilidad y tu pausa, sincronizadas con Microsoft Teams
+              en tiempo real.
+            </p>
+          </article>
+
+          <article class="module">
+            <span class="module-icon" aria-hidden="true">
+              <svg class="icon"><use href="#i-clock"></use></svg>
+            </span>
+            <h3>Asistencia</h3>
+            <p>
+              Tres vistas: hoy en vivo, resumen del periodo y detalle diario,
+              con la línea de tiempo de cada jornada.
+            </p>
+          </article>
+
+          <article class="module">
+            <span class="module-icon" aria-hidden="true">
+              <svg class="icon"><use href="#i-check"></use></svg>
+            </span>
+            <h3>Revisión de asistencias</h3>
+            <p>
+              Confirmar, justificar o reabrir, en lote y con deshacer por si te
+              equivocas.
+            </p>
+          </article>
+
+          <article class="module">
+            <span class="module-icon" aria-hidden="true">
+              <svg class="icon"><use href="#i-lock"></use></svg>
+            </span>
+            <h3>Bóveda de credenciales</h3>
+            <p>
+              Accesos privilegiados cifrados en reposo con AES-256-GCM, con
+              políticas de rotación y re-autenticación.
+            </p>
+          </article>
+
+          <article class="module">
+            <span class="module-icon" aria-hidden="true">
+              <svg class="icon"><use href="#i-kanban"></use></svg>
+            </span>
+            <h3>Planner de Teams</h3>
+            <p>
+              Tus tareas y prioridades de Microsoft Planner, sin salir de la
+              aplicación.
+            </p>
+          </article>
+
+          <article class="module">
+            <span class="module-icon" aria-hidden="true">
+              <svg class="icon"><use href="#i-grid"></use></svg>
+            </span>
+            <h3>Nómina</h3>
+            <p>
+              Resumen por persona y exportación a CSV y PDF, con aviso si el
+              periodo sigue abierto.
+            </p>
+          </article>
+
+          <article class="module">
+            <span class="module-icon" aria-hidden="true">
+              <svg class="icon"><use href="#i-shield"></use></svg>
+            </span>
+            <h3>Administración</h3>
+            <p>
+              Usuarios, roles y permisos editables, sesiones abiertas por
+              dispositivo, matriz de permisos y comparador de roles.
+            </p>
+          </article>
+
+          <article class="module">
+            <span class="module-icon" aria-hidden="true">
+              <svg class="icon"><use href="#i-search"></use></svg>
+            </span>
+            <h3>Búsqueda con Ctrl + K</h3>
+            <p>
+              Personas, credenciales y eventos desde cualquier pantalla.
+              Entiende fechas escritas como las dices.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta-section">
+        <div class="container">
+          <div class="cta" data-reveal>
+            <div class="cta-copy">
+              <p class="cta-eyebrow">Para el equipo de PISANTECH</p>
+              <h2>Entra con la cuenta de siempre</h2>
+              <p>Instálala y accede con tu correo de Microsoft 365.</p>
+            </div>
+            <div class="cta-actions">
+              <a
+                class="btn btn-primary"
+                data-asset-url
+                href="https://github.com/Atdiel/pisan-workstation/releases/latest"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+                Descargar instalador
+              </a>
+              <p class="cta-meta">
+                Windows 10/11 x64 · <span data-release-version>v0.3.1</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="Volver al inicio">
+            <span class="brand-mark" aria-hidden="true"><image src="icon.png" alt=""/></span>
+            <span class="brand-word">PISANTECH</span>
+          </a>
+          <p>Trabajo conectado. Mentes enfocadas.</p>
+        </div>
+
+        <div class="footer-links">
+          <nav class="footer-nav" aria-label="Navegación del pie">
+            <a href="#descarga">Descarga</a>
+            <a href="#versiones">Versiones</a>
+            <a href="#modulos">Qué incluye</a>
+          </nav>
+          <a
+            class="footer-github"
+            href="https://github.com/Atdiel/pisan-workstation"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Repositorio en GitHub"
+          >
+            <svg class="icon icon-fill" aria-hidden="true"><use href="#i-github"></use></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <span>© 2026 PISANTECH.</span>
+        <span>Diseñado para tu día a día</span>
+      </div>
+    </footer>
+
+
+    <script>
+      // Entrada única: el contenido del héroe al cargar, las secciones al llegar.
+      (() => {
+        const root = document.documentElement;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        const targets = document.querySelectorAll("[data-reveal]");
+        if (!targets.length || !("IntersectionObserver" in window)) return;
+
+        root.classList.add("js-reveal");
+
+        const show = (el, delay) => {
+          el.style.transitionDelay = delay + "ms";
+          el.classList.add("is-in");
+        };
+
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              show(entry.target, 0);
+              io.unobserve(entry.target);
+            });
+          },
+          { rootMargin: "0px 0px -10% 0px" },
+        );
+
+        const pendientes = new Set();
+        targets.forEach((el) => {
+          if (el.closest(".hero")) return;
+          pendientes.add(el);
+          io.observe(el);
+        });
+
+        // Si la página abre en un #ancla, el salto puede llevarse secciones
+        // por encima de la ventana sin que lleguen a cruzarla nunca: el
+        // observador no emite nada para ellas y se quedarían invisibles para
+        // siempre. Este barrido muestra todo lo que ya quedó atrás. No basta
+        // con mirarlo dentro del callback, porque puede no haber callback.
+        const barrer = () => {
+          pendientes.forEach((el) => {
+            if (el.getBoundingClientRect().top >= window.innerHeight) return;
+            show(el, 0);
+            io.unobserve(el);
+            pendientes.delete(el);
+          });
+          if (!pendientes.size) {
+            window.removeEventListener("scroll", barrer);
+            window.removeEventListener("hashchange", barrer);
+          }
+        };
+
+        requestAnimationFrame(() => requestAnimationFrame(barrer));
+        window.addEventListener("load", barrer);
+        window.addEventListener("hashchange", barrer);
+        // Un salto brusco (teclado End, un enlace interno, restaurar la
+        // posición al volver atrás) puede dejar secciones por encima de la
+        // ventana sin que el observador emita nada. El barrido se engancha al
+        // scroll y se desengancha solo cuando ya no queda nada pendiente.
+        window.addEventListener("scroll", barrer, { passive: true });
+
+        // El héroe no espera al scroll: ya está en pantalla.
+        document
+          .querySelectorAll(".hero [data-reveal]")
+          .forEach((el, i) => show(el, i * 60));
+      })();
+    </script>
+
+    <script>
+      (() => {
+        const REPO = "Atdiel/pisan-workstation";
+        const items = document.querySelector("[data-release-items]");
+
+        const esc = (t) =>
+          String(t).replace(
+            /[&<>"']/g,
+            (c) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[c],
+          );
+
+        const fmtDate = (iso) =>
+          new Date(iso).toLocaleDateString("es-MX", {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+          });
+
+        const fmtSize = (bytes) => `${Math.round(bytes / 1048576)} MB`;
+
+        // Primer párrafo de las notas, sin markdown: el resumen de la versión.
+        const summarize = (body) => {
+          if (!body) return "";
+          const first = body
+            .split(/\n\s*\n/)
+            .map((p) => p.trim())
+            .find((p) => p && !p.startsWith("#") && !p.startsWith("---"));
+          if (!first) return "";
+          return first
+            .replace(/[*_`>]/g, "")
+            .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+            .replace(/\s+/g, " ")
+            .slice(0, 260);
+        };
+
+        const installer = (release) =>
+          release.assets.find((a) => a.name.toLowerCase().endsWith(".exe"));
+
+        const latestCard = (r) => {
+          const exe = installer(r);
+          return `
+            <article class="release-card is-latest">
+              <div class="release-card-head">
+                <span class="release-version">${esc(r.tag_name)}</span>
+                <span class="release-flag">${r.prerelease ? "Versión de prueba" : "Última versión"}</span>
+                <time class="release-date" datetime="${esc(r.published_at)}">${esc(fmtDate(r.published_at))}</time>
+              </div>
+              <p class="release-summary">${esc(summarize(r.body))}</p>
+              <div class="release-actions">
+                ${
+                  exe
+                    ? `<a class="btn btn-primary" href="${esc(exe.browser_download_url)}">
+                         <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+                         Descargar instalador
+                       </a>
+                       <span class="release-size">Windows x64 · ${esc(fmtSize(exe.size))}</span>`
+                    : ""
+                }
+                <a class="release-link" href="${esc(r.html_url)}" target="_blank" rel="noreferrer">
+                  Notas completas
+                  <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg>
+                </a>
+              </div>
+            </article>`;
+        };
+
+        const previousRow = (r) => `
+          <article class="release-row">
+            <div class="release-row-head">
+              <span class="release-version">${esc(r.tag_name)}</span>
+              <time class="release-date" datetime="${esc(r.published_at)}">${esc(fmtDate(r.published_at))}</time>
+            </div>
+            <p class="release-row-summary">${esc(summarize(r.body))}</p>
+            <a class="release-link" href="${esc(r.html_url)}" target="_blank" rel="noreferrer">
+              Notas y descarga
+              <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg>
+            </a>
+          </article>`;
+
+        // Si no hay datos frescos, lo que se ve es la copia guardada en el
+        // HTML. Decirlo: el enlace lleva a releases/latest y nunca engaña,
+        // pero el numero de version y la fecha si pueden haberse quedado atras.
+        const stale = (yes) => {
+          const aviso = document.querySelector("[data-release-stale]");
+          if (aviso) aviso.hidden = !yes;
+        };
+
+        fetch(`https://api.github.com/repos/${REPO}/releases?per_page=10`, {
+          headers: { Accept: "application/vnd.github+json" },
+        })
+          .then((response) => (response.ok ? response.json() : null))
+          .then((releases) => {
+            if (!Array.isArray(releases) || !releases.length) return stale(true);
+
+            const published = releases.filter((r) => !r.draft);
+            if (!published.length) return stale(true);
+            const [latest, ...previous] = published;
+
+            stale(false);
+
+            document
+              .querySelectorAll("[data-release-version]")
+              .forEach((node) => {
+                node.textContent = latest.tag_name;
+              });
+            document.querySelectorAll("[data-release-date]").forEach((node) => {
+              node.textContent = fmtDate(latest.published_at);
+              node.hidden = false;
+            });
+
+            if (items) {
+              // La lista se topa: con el tiempo serían decenas de filas iguales.
+              const MAX = 4;
+              items.innerHTML =
+                latestCard(latest) +
+                previous.slice(0, MAX).map(previousRow).join("");
+
+              const rest = previous.length - MAX;
+              const more = document.querySelector("[data-release-more]");
+              if (more) {
+                more.hidden = rest <= 0;
+                more.textContent =
+                  rest === 1
+                    ? "Ver 1 versión anterior"
+                    : `Ver las ${rest} versiones anteriores`;
+              }
+
+              // La tarjeta de descarga apunta al instalador real de la última.
+              const exe = installer(latest);
+              if (exe) {
+                const url = document.querySelector("[data-asset-url]");
+                const name = document.querySelector("[data-asset-name]");
+                const size = document.querySelector("[data-asset-size]");
+                if (url) url.href = exe.browser_download_url;
+                if (name) name.textContent = exe.name;
+                if (size) size.textContent = fmtSize(exe.size);
+              }
+            }
+          })
+          .catch(() => {
+            // Sin red o con la API agotada: se conserva el contenido de
+            // respaldo, y el aviso dice que puede estar atrasado.
+            stale(true);
+          });
+      })();
+    </script>
+  </body>
+</html>
