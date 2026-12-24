@@ -89,6 +89,7 @@
 
         <a
           class="header-cta"
+          data-download
           href="https://github.com/Atdiel/pisan-workstation/releases/latest"
         >
           <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
@@ -116,6 +117,7 @@
           <div class="hero-actions" data-reveal>
             <a
               class="btn btn-primary"
+              data-download
               href="https://github.com/Atdiel/pisan-workstation/releases/latest"
             >
               <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
@@ -129,7 +131,7 @@
               <svg class="icon" aria-hidden="true"><use href="#i-windows"></use></svg>
               Windows 10/11 x64
             </span>
-            <span class="num" data-release-version>v0.3.1</span>
+            <span class="num" data-release-version hidden></span>
             <span data-release-date hidden></span>
           </p>
         </div>
@@ -202,18 +204,16 @@
             <div class="download-file">
               <svg class="icon" aria-hidden="true"><use href="#i-windows"></use></svg>
               <div>
-                <strong data-asset-name>
-                  PISANTECH-Workstation-Windows-0.3.1-Setup.exe
-                </strong>
+                <strong data-asset-name>Instalador para Windows</strong>
                 <span>
-                  Windows 10/11 x64 · <span data-asset-size>82 MB</span>
+                  Windows 10/11 x64<span data-asset-size hidden></span>
                 </span>
               </div>
             </div>
 
             <a
               class="btn btn-primary"
-              data-asset-url
+              data-download
               href="https://github.com/Atdiel/pisan-workstation/releases/latest"
             >
               <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
@@ -286,15 +286,18 @@
           Contenido de respaldo. El script de abajo lo reemplaza con los
           releases reales de GitHub. Si la API no responde (sin red, o se
           agotaron las 60 peticiones por hora que da GitHub sin autenticar),
-          se queda esto, así que conviene actualizarlo al publicar una versión.
+          se queda esto. No lleva número de versión a propósito: todos los
+          botones apuntan a releases/latest, que GitHub resuelve a la versión
+          publicada más reciente, así que no hay que tocarlo al publicar.
           El aviso de aquí abajo se revela en ese caso: lo que se lee es una
           copia guardada y puede haberse quedado atrás.
         -->
         <p class="release-stale" data-release-stale hidden>
           <svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg>
           <span>
-            No se pudo consultar el repositorio, así que esto es lo último que
-            teníamos guardado y puede no ser la versión más reciente.
+            No se pudo consultar el repositorio, así que no mostramos el
+            detalle de cada versión. Los botones de descarga te llevan igual a
+            la más reciente.
             <a href="https://github.com/Atdiel/pisan-workstation/releases"
               >Ver las versiones en GitHub</a
             >.
@@ -303,26 +306,21 @@
         <div class="release-items" data-release-items data-reveal>
           <article class="release-card is-latest">
             <div class="release-card-head">
-              <span class="release-version">v0.3.1</span>
+              <span class="release-version">Versión actual</span>
               <span class="release-flag">Última versión</span>
-              <time class="release-date" datetime="2026-12-21">21 dic 2026</time>
             </div>
             <p class="release-summary">
-              Llega el centro de administración completo, una búsqueda que
-              abarca toda la suite y un centro de notificaciones.
+              El instalador y las notas de la versión más reciente están en
+              GitHub.
             </p>
             <div class="release-actions">
-              <a
-                class="btn btn-primary"
-                href="https://github.com/Atdiel/pisan-workstation/releases/latest"
-              >
+              <a class="btn btn-primary" data-download href="https://github.com/Atdiel/pisan-workstation/releases/latest">
                 <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
                 Descargar instalador
               </a>
-              <span class="release-size">Windows x64 · 82 MB</span>
               <a
                 class="release-link"
-                href="https://github.com/Atdiel/pisan-workstation/releases/tag/v0.3.1"
+                href="https://github.com/Atdiel/pisan-workstation/releases/latest"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -480,14 +478,16 @@
             <div class="cta-actions">
               <a
                 class="btn btn-primary"
-                data-asset-url
+                data-download
                 href="https://github.com/Atdiel/pisan-workstation/releases/latest"
               >
                 <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
                 Descargar instalador
               </a>
               <p class="cta-meta">
-                Windows 10/11 x64 · <span data-release-version>v0.3.1</span>
+                Windows 10/11 x64<span data-release-meta hidden>
+                  · <span data-release-version></span
+                ></span>
               </p>
             </div>
           </div>
@@ -684,9 +684,9 @@
             </a>
           </article>`;
 
-        // Si no hay datos frescos, lo que se ve es la copia guardada en el
-        // HTML. Decirlo: el enlace lleva a releases/latest y nunca engaña,
-        // pero el numero de version y la fecha si pueden haberse quedado atras.
+        // Si no hay datos frescos, lo que se ve es el contenido de respaldo del
+        // HTML: sin número de versión y con enlaces a releases/latest, que
+        // nunca se quedan atrás. El aviso solo explica por qué no hay detalle.
         const stale = (yes) => {
           const aviso = document.querySelector("[data-release-stale]");
           if (aviso) aviso.hidden = !yes;
@@ -709,7 +709,11 @@
               .querySelectorAll("[data-release-version]")
               .forEach((node) => {
                 node.textContent = latest.tag_name;
+                node.hidden = false;
               });
+            document.querySelectorAll("[data-release-meta]").forEach((node) => {
+              node.hidden = false;
+            });
             document.querySelectorAll("[data-release-date]").forEach((node) => {
               node.textContent = fmtDate(latest.published_at);
               node.hidden = false;
@@ -732,15 +736,22 @@
                     : `Ver las ${rest} versiones anteriores`;
               }
 
-              // La tarjeta de descarga apunta al instalador real de la última.
-              const exe = installer(latest);
-              if (exe) {
-                const url = document.querySelector("[data-asset-url]");
-                const name = document.querySelector("[data-asset-name]");
-                const size = document.querySelector("[data-asset-size]");
-                if (url) url.href = exe.browser_download_url;
-                if (name) name.textContent = exe.name;
-                if (size) size.textContent = fmtSize(exe.size);
+            }
+
+            // Todos los botones de descarga bajan directo el instalador de la
+            // última versión. Sin datos se quedan en releases/latest, que
+            // también lleva a la versión vigente (un clic más).
+            const exe = installer(latest);
+            if (exe) {
+              document.querySelectorAll("[data-download]").forEach((link) => {
+                link.href = exe.browser_download_url;
+              });
+              const name = document.querySelector("[data-asset-name]");
+              const size = document.querySelector("[data-asset-size]");
+              if (name) name.textContent = exe.name;
+              if (size) {
+                size.textContent = ` · ${fmtSize(exe.size)}`;
+                size.hidden = false;
               }
             }
           })
